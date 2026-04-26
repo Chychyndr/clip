@@ -82,7 +82,7 @@ Through Visual Studio:
 3. Set `Clip` as the startup project.
 4. Press `F5`.
 
-## Build the EXE
+## Build the Application
 
 The repository includes a publish script:
 
@@ -111,6 +111,28 @@ artifacts\Clip-win-x64\Clip.exe
 ```
 
 Run `Clip.exe` on Windows 11 from the `Clip-win-x64` directory. Keep the entire directory intact because the application uses files from `Resources\bin`.
+
+## Build a Single Downloadable File
+
+For distribution, it is convenient to build an installer:
+
+```powershell
+.\scripts\build-installer.ps1
+```
+
+Output file:
+
+```text
+artifacts\ClipSetup.exe
+```
+
+This is a single `.exe` that can be uploaded to GitHub Releases. When launched, it installs Clip in:
+
+```text
+%LOCALAPPDATA%\Programs\Clip
+```
+
+After installation, a shortcut appears in Start and the application launches automatically.
 
 ## Data Storage
 
