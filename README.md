@@ -39,7 +39,7 @@ Links to other sites are ignored by automatic clipboard checks, TXT import, and 
 
 ## System Tray
 
-If hiding to the tray is enabled, the Windows close button hides the window. The tray icon can show Clip, hide the window, pause the queue, open settings, or exit the application.
+If hiding to the tray is enabled, the Windows close button hides the window. The tray icon can show Clip, hide the window, paste a link, start a download, pause the queue, or exit the application.
 
 ## TXT Import
 
@@ -109,6 +109,24 @@ The installer places the application in:
 
 ```text
 %LOCALAPPDATA%\Programs\Clip
+```
+
+Uninstall:
+
+```powershell
+.\artifacts\ClipSetup.exe /uninstall
+```
+
+After installation, Clip also appears in Windows Settings -> Apps -> Installed apps. For local cleanup from the repository, use:
+
+```powershell
+.\scripts\uninstall.ps1
+```
+
+By default, uninstall removes only the application, shortcuts, and uninstall entry. History, settings, and logs in `%LOCALAPPDATA%\Clip` are preserved. To remove user data as well:
+
+```powershell
+.\scripts\uninstall.ps1 -RemoveUserData
 ```
 
 ## Certificate Signing
