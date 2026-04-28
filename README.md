@@ -1,49 +1,81 @@
 # Clip
 
 <p align="center">
+  <img src="Clip/Assets/Square150x150Logo.png" width="96" height="96" alt="Clip app icon">
+</p>
+
+<p align="center">
   <img alt="Windows 11" src="https://img.shields.io/badge/Windows-11-0078D4?style=flat-square&logo=windows">
   <img alt=".NET 8" src="https://img.shields.io/badge/.NET-8-512BD4?style=flat-square&logo=dotnet">
   <img alt="WinUI 3" src="https://img.shields.io/badge/WinUI-3-2B7FFF?style=flat-square">
   <img alt="yt-dlp" src="https://img.shields.io/badge/yt--dlp-bundled-23B894?style=flat-square">
 </p>
 
-Clip is a Windows application for downloading video and audio from links. It uses `yt-dlp`, `ffmpeg`, and `ffprobe`.
+Clip is a Windows app for downloading video and audio from supported links. It uses `yt-dlp`, `ffmpeg`, and `ffprobe` under the hood, then gives the common download, trim, and compression controls a native WinUI interface.
+
+## Table of Contents
+
+- [Description](#description)
+- [Screenshots](#screenshots)
+- [Features](#features)
+- [Supported Services](#supported-services)
+- [Tray Menu](#tray-menu)
+- [TXT Import](#txt-import)
+- [Build](#build)
+- [Portable Build](#portable-build)
+- [Installer](#installer)
+- [Code Signing](#code-signing)
+- [Troubleshooting](#troubleshooting)
+- [Local Data](#local-data)
+
+## Description
+
+Clip is designed for quick link-based downloads. Paste a URL, drag a URL into the window, or import a `.txt` file with links. The app analyzes a pasted URL automatically, shows the preview when metadata is available, and queues downloads one at a time.
+
+## Screenshots
+
+
+![Main window](docs/screenshots/main-window.png)
+
+![Clip settings](docs/screenshots/clip-settings.png)
+
+![Download progress](docs/screenshots/download-progress.png)
 
 ## Features
 
-| Feature | How it works |
+| Feature | Description |
 | --- | --- |
-| Single link | Paste a link, click `Analyze`, then `Download`. |
-| TXT with links | Click `TXT` and select a file containing links. |
-| Drag and drop | Drag a link or `.txt` file into the app window. |
-| Clipboard | Only links to supported video services are detected automatically. |
-| Queue | Downloads run sequentially, one at a time. |
-| Formats | `MP4`, `MOV`, `WebM`, `MP3`. |
-| Quality | `4K`, `1440p`, `1080p`, `720p`, `480p`, `360p`, `Original`. |
-| Trimming | Specify the start and end of a segment. |
-| History | Completed downloads are saved in local history. |
+| Single link downloads | Paste a supported URL and Clip analyzes it automatically. |
+| TXT import | Import a `.txt` file that contains one or more supported links. |
+| Drag and drop | Drop a link or `.txt` file into the app window. |
+| Clipboard monitoring | Clip can detect supported URLs copied to the clipboard. |
+| Queue | Downloads run sequentially, one active item at a time. |
+| Formats | `MP4`, `MOV`, `WebM`, and `MP3`. |
+| Resolution | `4K`, `1440p`, `1080p`, `720p`, `480p`, `360p`, or `Original`. |
+| Target size | Keep the original size or compress to a custom megabyte target. |
+| Clip range | Download the full media or save a selected trim range. |
+| Clip output mode | Save only the cropped clip by default, or keep both cropped and original files. |
+| History | Completed downloads are stored in local history. |
 
-## Services
-
-Clip recognizes these platforms:
+## Supported Services
 
 | Service | Notes |
 | --- | --- |
-| YouTube / YouTube Shorts | Public links work without cookies. If YouTube requests sign-in, Clip tries browser cookies. |
+| YouTube / YouTube Shorts | Public links work without cookies. If YouTube asks for sign-in, Clip tries browser cookies. |
 | X / Twitter | Availability depends on X platform restrictions. |
-| Instagram | Some links require a browser login. |
+| Instagram | Some links require an active browser login. |
 | TikTok | Public links usually work through `yt-dlp`. |
-| Reddit | Links are resolved via `api.reddit.com`. |
+| Reddit | Links are resolved through `api.reddit.com`. |
 
-Links to other sites are ignored by automatic clipboard checks, TXT import, and drag and drop.
+Unsupported services are ignored by clipboard monitoring, TXT import, and drag and drop.
 
-## System Tray
+## Tray Menu
 
-If hiding to the tray is enabled, the Windows close button hides the window. The tray icon can show Clip, hide the window, paste a link, start a download, pause the queue, or exit the application.
+When "Hide to tray on close" is enabled, the Windows close button hides the window instead of exiting. The tray menu can show or hide Clip, paste a link, start the current download, pause or resume the queue, and exit the app.
 
 ## TXT Import
 
-The file can contain links in any of these formats:
+A TXT file can contain links on separate lines or mixed with common separators:
 
 ```text
 https://youtu.be/example1
@@ -52,11 +84,11 @@ https://x.com/user/status/123; https://www.instagram.com/reel/example/
 https://youtu.be/example3: https://reddit.com/r/videos/comments/example
 ```
 
-Duplicate links are added once.
+Duplicate links are queued once.
 
 ## Build
 
-Put the binaries here:
+Place the required binaries here:
 
 ```text
 Clip\Resources\bin\yt-dlp.exe
@@ -64,7 +96,7 @@ Clip\Resources\bin\ffmpeg.exe
 Clip\Resources\bin\ffprobe.exe
 ```
 
-Commands:
+Build commands:
 
 ```powershell
 dotnet restore
@@ -77,35 +109,37 @@ Run from source:
 dotnet run --project .\Clip\Clip.csproj
 ```
 
-## Ready-to-run EXE
+## Portable Build
 
-Portable build:
+Create a portable build:
 
 ```powershell
 .\scripts\publish-unpackaged.ps1
 ```
 
-Result:
+Output:
 
 ```text
 artifacts\Clip-win-x64\Clip.exe
 ```
 
-Move the entire `Clip-win-x64` folder together.
+Move the whole `Clip-win-x64` folder when distributing the portable build.
 
-Single-file installer:
+## Installer
+
+Create a single-file installer:
 
 ```powershell
 .\scripts\build-installer.ps1
 ```
 
-Result:
+Output:
 
 ```text
 artifacts\ClipSetup.exe
 ```
 
-The installer places the application in:
+The installer places the app in:
 
 ```text
 %LOCALAPPDATA%\Programs\Clip
@@ -117,21 +151,21 @@ Uninstall:
 .\artifacts\ClipSetup.exe /uninstall
 ```
 
-After installation, Clip also appears in Windows Settings -> Apps -> Installed apps. For local cleanup from the repository, use:
+Clip also appears in Windows Settings -> Apps -> Installed apps. For local cleanup from the repository, use:
 
 ```powershell
 .\scripts\uninstall.ps1
 ```
 
-By default, uninstall removes only the application, shortcuts, and uninstall entry. History, settings, and logs in `%LOCALAPPDATA%\Clip` are preserved. To remove user data as well:
+By default, uninstall removes only the app, shortcuts, and uninstall entry. History, settings, and logs in `%LOCALAPPDATA%\Clip` are preserved. To remove user data too:
 
 ```powershell
 .\scripts\uninstall.ps1 -RemoveUserData
 ```
 
-## Certificate Signing
+## Code Signing
 
-A public release requires a code-signing certificate from a trusted certificate authority. A self-signed certificate is suitable for local testing.
+Public releases should be signed with a trusted code-signing certificate. A self-signed certificate is useful only for local testing.
 
 Create a test certificate:
 
@@ -150,7 +184,7 @@ Export-PfxCertificate `
   -Password $password
 ```
 
-Build and sign `Clip.exe` inside the installer and `ClipSetup.exe` itself:
+Build and sign `Clip.exe` inside the installer, then sign `ClipSetup.exe`:
 
 ```powershell
 $password = Read-Host "PFX password" -AsSecureString
@@ -165,20 +199,20 @@ Verify the signature:
 signtool verify /pa /v .\artifacts\ClipSetup.exe
 ```
 
-`signtool.exe` is included in the Windows SDK and available in Visual Studio Developer PowerShell. Keep certificates, `.pfx` files, and passwords outside Git.
+`signtool.exe` is included with the Windows SDK and is available from Visual Studio Developer PowerShell. Keep certificates, `.pfx` files, and passwords out of git.
 
 ## Troubleshooting
 
-| Error | Solution |
+| Problem | Fix |
 | --- | --- |
 | `Missing required binary` | Check `yt-dlp.exe`, `ffmpeg.exe`, and `ffprobe.exe` in `Clip\Resources\bin`. |
-| `Sign in to confirm you're not a bot` | Sign in to YouTube in Chrome, Edge, Firefox, or Brave and retry the download. Clip uses cookies only after this error. |
-| `Could not copy Chrome cookie database` | Close Chrome and try again. Clip also tries Edge, Firefox, or Brave if installed. |
-| `Clip could not locate the output file` | Update `yt-dlp.exe` and check the download directory and write permissions. |
-| SmartScreen warning at startup | Sign the release with a trusted code-signing certificate. |
-| Drag and drop failed | Drag the link text, a link from the address bar, or a `.txt` file into the Clip window. |
+| `Sign in to confirm you're not a bot` | Sign in to YouTube in Chrome, Edge, Firefox, or Brave, then retry. |
+| `Could not copy Chrome cookie database` | Close Chrome and retry. Clip can also try Edge, Firefox, or Brave if available. |
+| `Clip could not locate the output file` | Update `yt-dlp.exe`, check the output folder, and verify write permissions. |
+| SmartScreen warning | Sign the release with a trusted code-signing certificate. |
+| Drag and drop did not work | Drop URL text, a browser address bar link, or a `.txt` file into the Clip window. |
 
-## Data
+## Local Data
 
 ```text
 Downloads: %USERPROFILE%\Downloads\Clip
