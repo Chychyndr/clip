@@ -2,11 +2,11 @@ namespace Clip.Models;
 
 public enum DownloadStatus
 {
-    Queued,
+    Pending,
     Analyzing,
+    Ready,
     Downloading,
-    Converting,
-    Compressing,
+    PostProcessing,
     Completed,
     Failed,
     Cancelled
