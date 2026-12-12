@@ -120,13 +120,13 @@ public sealed class TrayIconService : IDisposable
 
         try
         {
-            AppendMenu(menu, MfString, 1, "Развернуть Clip");
-            AppendMenu(menu, MfString, 2, "Скрыть Clip");
-            AppendMenu(menu, MfString, 3, "Вставить ссылку");
-            AppendMenu(menu, MfString, 4, "Начать загрузку");
-            AppendMenu(menu, MfString, 5, _viewModel.Downloads.IsPaused ? "Продолжить очередь" : "Поставить очередь на паузу");
+            AppendMenu(menu, MfString, 1, "Show Clip");
+            AppendMenu(menu, MfString, 2, "Hide Clip");
+            AppendMenu(menu, MfString, 3, "Paste link");
+            AppendMenu(menu, MfString, 4, "Start download");
+            AppendMenu(menu, MfString, 5, _viewModel.Downloads.IsPaused ? "Resume queue" : "Pause queue");
             AppendMenu(menu, MfSeparator, 0, null);
-            AppendMenu(menu, MfString, 6, "Отключить Clip");
+            AppendMenu(menu, MfString, 6, "Exit Clip");
 
             GetCursorPos(out var point);
             SetForegroundWindow(_callbackWindowHandle);

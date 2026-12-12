@@ -39,7 +39,7 @@ internal static class Program
             LaunchClip(installDirectory);
             if (!silent)
             {
-                MessageBox(IntPtr.Zero, "Clip установлен и запущен.", "Clip Setup", 0x00000040);
+                MessageBox(IntPtr.Zero, "Clip has been installed and launched.", "Clip Setup", 0x00000040);
             }
 
             return 0;
@@ -70,8 +70,8 @@ internal static class Program
         if (!silent)
         {
             var message = deletionWasScheduled
-                ? "Clip удален. Папка приложения будет очищена после закрытия этого окна."
-                : "Clip удален.";
+                ? "Clip has been uninstalled. The application folder will be cleared after this window closes."
+                : "Clip has been uninstalled.";
             MessageBox(IntPtr.Zero, message, "Clip Setup", 0x00000040);
         }
     }
@@ -114,7 +114,7 @@ internal static class Program
         var currentPath = Environment.ProcessPath;
         if (string.IsNullOrWhiteSpace(currentPath) || !File.Exists(currentPath))
         {
-            throw new FileNotFoundException("Не удалось подготовить деинсталлятор Clip.");
+            throw new FileNotFoundException("Could not prepare the Clip uninstaller.");
         }
 
         var uninstallerPath = Path.Combine(installDirectory, UninstallerFileName);
@@ -132,7 +132,7 @@ internal static class Program
         var stream = assembly.GetManifestResourceStream("clip-payload.zip");
         if (stream is null)
         {
-            throw new FileNotFoundException("В установщик не встроен payload приложения.");
+            throw new FileNotFoundException("The application payload is missing from the installer.");
         }
 
         return stream;
@@ -150,7 +150,7 @@ internal static class Program
             relativeTarget.StartsWith("..", StringComparison.Ordinal) ||
             Path.IsPathRooted(relativeTarget))
         {
-            throw new InvalidOperationException("Небезопасный путь установки.");
+            throw new InvalidOperationException("Unsafe installation path.");
         }
     }
 
@@ -287,7 +287,7 @@ internal static class Program
         var exePath = Path.Combine(installDirectory, "Clip.exe");
         if (!File.Exists(exePath))
         {
-            throw new FileNotFoundException("Clip.exe не найден после установки.", exePath);
+            throw new FileNotFoundException("Clip.exe was not found after installation.", exePath);
         }
 
         Process.Start(new ProcessStartInfo
